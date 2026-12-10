@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* Tailwind v4: enable the class-based dark variant (HeroUI v3 writes `dark`
+   and `data-theme` on <html>; HeroUI's own theme utilities read the CSS
+   variables directly and need no extra setup). */
+@custom-variant dark (&:where(.dark, [data-theme="dark"]));
+
+/* ----- Neon-night backdrop (kept from the original template) --------------- */
+:root {
+    --ink: #06070f;            /* darkest base behind the image */
+    --text: #f4f6fb;
+    --muted: #9aa6c0;
+    --accent: #ff4d4d;         /* Wails red */
+    --accent-2: #ff2d72;       /* pink, used in gradients */
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-strong: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --radius: 11px;
+    --grad: linear-gradient(135deg, #ff5a4d 0%, #ff2d72 100%);
+
+    /* Golden-ratio spacing scale (φ ≈ 1.618), used for the vertical rhythm. */
+    --s-1: 0.618rem;   /* φ⁻¹ */
+    --s-2: 1rem;
+    --s-3: 1.618rem;   /* φ   */
+    --s-4: 2.618rem;   /* φ²  */
+    --s-5: 4.236rem;   /* φ³  */
+}
+
+/* ----- Window dragging (Wails) ----------------------------------------------
+   The whole window background is draggable; interactive controls opt out
+   (--wails-draggable is inherited). */
+.wails-draggable {
+    --wails-draggable: drag;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.wails-no-drag {
+    --wails-draggable: no-drag;
+}
+
+/* ----- Background layer ------------------------------------------------------
+   A fixed, full-viewport layer rather than `background-attachment: fixed`
+   (which iOS WKWebView ignores / renders janky). A dark gradient is layered
+   over the photo so foreground text stays legible. On desktop the gradient is
+   weighted to the left, where the content sits. */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(6, 7, 15, 0.94) 0%, rgba(6, 7, 15, 0.78) 32%,
+            rgba(6, 7, 15, 0.42) 64%, rgba(6, 7, 15, 0.30) 100%),
+        linear-gradient(0deg, rgba(6, 7, 15, 0.70) 0%, rgba(6, 7, 15, 0.10) 45%),
+        url("/bg-desktop.jpg") center / cover no-repeat;
+}
+
+/* The golden-ratio spacer used between the brand row and the heading. */
+.golden-glow {
+    filter: drop-shadow(0 0 1em rgba(255, 77, 77, 0.45));
+}
+
+/* ----- Title crossfade -------------------------------------------------------
+   The framework word ("React") crossfades to the entered name on Greet: the
+   outgoing word is taken out of flow and fades out while the incoming word
+   fades in over the same spot. */
+.title-name { position: relative; display: inline-block; }
+.title-name-text {
+    display: inline-block;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.68, 0.2, 1);
+}
+.title-name-text.is-outgoing { position: absolute; left: 0; top: 0; }
+.title-name-text.is-entering { opacity: 0; transform: translateY(0.3em); }   /* rises in from below */
+.title-name-text.is-leaving { opacity: 0; transform: translateY(-0.3em); }   /* lifts out upward */
