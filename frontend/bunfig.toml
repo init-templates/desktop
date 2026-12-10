@@ -1,0 +1,21 @@
+# Project-level Bun config: the global ~/.bunfig.toml points at
+# registry.npmmirror.com, which lags behind upstream for brand-new releases
+# (e.g. @heroui/styles@3.2.9). This project pins the official registry;
+# outbound access goes through the proxy already set in the environment.
+[install]
+registry = "https://registry.npmjs.org"
+
+# `bun test`: register happy-dom before tests run so React Testing Library
+# can render components (Bun has no built-in DOM).
+[test]
+preload = ["./tests/preload.ts"]
+
+# `bun fmt`: match the project's existing style (2 spaces, double quotes,
+# semicolons) and skip generated/build output.
+[fmt]
+printWidth = 100
+tabWidth = 2
+semi = true
+singleQuote = false
+trailingComma = "all"
+ignorePatterns = ["dist/**", "bindings/**", "node_modules/**"]

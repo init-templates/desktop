@@ -123,7 +123,6 @@ function App() {
             />
             <Button
               className="shrink-0 gap-[5px] px-[15px] py-[6px] text-white text-sm font-semibold bg-[linear-gradient(135deg,#ff5a4d_0%,#ff2d72_100%)] shadow-[0_6px_18px_rgba(255,45,114,0.35)] hover:shadow-[0_8px_24px_rgba(255,45,114,0.5)] active:scale-[0.97]"
-              onPress={doGreet}
               type="submit"
             >
               Greet

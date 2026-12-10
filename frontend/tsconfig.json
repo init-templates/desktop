@@ -14,6 +14,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Bun's checker (TS7) requires explicit global type packages. */
+    "types": ["bun", "vite/client"],
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
@@ -21,5 +24,5 @@
     "noImplicitAny": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "bindings"],
+  "include": ["src", "bindings"]
 }
