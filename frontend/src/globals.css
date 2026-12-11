@@ -1,49 +1,145 @@
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
 
-/* Tailwind v4: enable the class-based dark variant (HeroUI v3 writes `dark`
-   and `data-theme` on <html>; HeroUI's own theme utilities read the CSS
-   variables directly and need no extra setup). */
 @custom-variant dark (&:where(.dark, [data-theme="dark"]));
 
-/* ----- Neon-night backdrop (kept from the original template) --------------- */
 :root {
-  --ink: #06070f; /* darkest base behind the image */
-  --text: #f4f6fb;
-  --muted: #9aa6c0;
-  --accent: #ff4d4d; /* Wails red */
-  --accent-2: #ff2d72; /* pink, used in gradients */
-  --glass: rgba(255, 255, 255, 0.05);
-  --glass-strong: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --radius: 11px;
-  --grad: linear-gradient(135deg, #ff5a4d 0%, #ff2d72 100%);
-
-  /* Golden-ratio spacing scale (φ ≈ 1.618), used for the vertical rhythm. */
-  --s-1: 0.618rem; /* φ⁻¹ */
+  --ink: #06070f;
+  --radius: 0.625rem;
   --s-2: 1rem;
-  --s-3: 1.618rem; /* φ   */
-  --s-4: 2.618rem; /* φ²  */
-  --s-5: 4.236rem; /* φ³  */
+  --s-3: 1.618rem;
+  --s-4: 2.618rem;
+  --s-5: 4.236rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* ----- Window dragging (Wails) ----------------------------------------------
-   The whole window background is draggable; interactive controls opt out
-   (--wails-draggable is inherited). */
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Inter Variable", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Wails desktop window: background is draggable, controls opt out. */
 .wails-draggable {
   --wails-draggable: drag;
   -webkit-user-select: none;
   user-select: none;
 }
+
 .wails-no-drag {
   --wails-draggable: no-drag;
 }
 
-/* ----- Background layer ------------------------------------------------------
-   A fixed, full-viewport layer rather than `background-attachment: fixed`
-   (which iOS WKWebView ignores / renders janky). A dark gradient is layered
-   over the photo so foreground text stays legible. On desktop the gradient is
-   weighted to the left, where the content sits. */
+input[type="text"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Muted night-sky backdrop: keeps template identity without neon/glass. */
 .bg {
   position: fixed;
   inset: 0;
@@ -51,44 +147,67 @@
   background:
     linear-gradient(
       90deg,
-      rgba(6, 7, 15, 0.94) 0%,
-      rgba(6, 7, 15, 0.78) 32%,
-      rgba(6, 7, 15, 0.42) 64%,
+      rgba(6, 7, 15, 0.92) 0%,
+      rgba(6, 7, 15, 0.78) 38%,
+      rgba(6, 7, 15, 0.42) 72%,
       rgba(6, 7, 15, 0.3) 100%
     ),
-    linear-gradient(0deg, rgba(6, 7, 15, 0.7) 0%, rgba(6, 7, 15, 0.1) 45%),
+    linear-gradient(0deg, rgba(6, 7, 15, 0.68) 0%, rgba(6, 7, 15, 0.1) 48%),
     url("/bg-desktop.jpg") center / cover no-repeat;
 }
 
-/* The golden-ratio spacer used between the brand row and the heading. */
-.golden-glow {
-  filter: drop-shadow(0 0 1em rgba(255, 77, 77, 0.45));
+@media (max-width: 640px) {
+  .bg {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(6, 7, 15, 0.9) 0%,
+        rgba(6, 7, 15, 0.55) 42%,
+        rgba(6, 7, 15, 0.42) 100%
+      ),
+      url("/bg-mobile.jpg") center / cover no-repeat;
+  }
 }
 
-/* ----- Title crossfade -------------------------------------------------------
-   The framework word ("React") crossfades to the entered name on Greet: the
-   outgoing word is taken out of flow and fades out while the incoming word
-   fades in over the same spot. */
+/* Keep the title crossfade from the original template. */
 .title-name {
   position: relative;
   display: inline-block;
 }
+
 .title-name-text {
   display: inline-block;
   transition:
     opacity 0.6s ease,
     transform 0.6s cubic-bezier(0.22, 0.68, 0.2, 1);
 }
+
 .title-name-text.is-outgoing {
   position: absolute;
   left: 0;
   top: 0;
 }
+
 .title-name-text.is-entering {
   opacity: 0;
   transform: translateY(0.3em);
-} /* rises in from below */
+}
+
 .title-name-text.is-leaving {
   opacity: 0;
   transform: translateY(-0.3em);
-} /* lifts out upward */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}

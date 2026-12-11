@@ -1,7 +1,7 @@
 # Project-level Bun config: the global ~/.bunfig.toml points at
-# registry.npmmirror.com, which lags behind upstream for brand-new releases
-# (e.g. @heroui/styles@3.2.9). This project pins the official registry;
-# outbound access goes through the proxy already set in the environment.
+# registry.npmmirror.com, which can lag behind upstream for brand-new releases.
+# This project pins the official registry; outbound access goes through the
+# proxy already set in the environment.
 [install]
 registry = "https://registry.npmjs.org"
 

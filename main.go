@@ -36,7 +36,7 @@ func main() {
 	// 'Mac' options tailor the application when running an macOS.
 	app := application.New(application.Options{
 		Name:        "desktop",
-		Description: "A demo of using React 19 + HeroUI",
+		Description: "A demo of using React 19 + shadcn/ui + Base UI",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
 		},
