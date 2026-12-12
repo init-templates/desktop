@@ -16,6 +16,7 @@ import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Toaster, toast } from "@/components/ui/toast";
+import { WindowTitleBar } from "@/components/window-title-bar";
 import { GreetService } from "../bindings/changeme";
 
 const wailsVersion = "v3.1.0";
@@ -73,8 +74,9 @@ function App() {
   }, []);
 
   return (
-    <div className="wails-draggable flex min-h-dvh flex-col bg-transparent text-foreground">
-      <main className="flex w-full max-w-[720px] flex-1 flex-col justify-center px-[max(var(--s-4),env(safe-area-inset-right))] py-[max(var(--s-4),env(safe-area-inset-top))] pl-[max(var(--s-5),env(safe-area-inset-left))]">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <WindowTitleBar />
+      <main className="wails-draggable flex w-full max-w-[720px] flex-1 flex-col justify-center px-[max(var(--s-4),env(safe-area-inset-right))] py-[max(var(--s-4),env(safe-area-inset-top))] pl-[max(var(--s-5),env(safe-area-inset-left))]">
         <Card className="wails-no-drag rounded-4xl border-border/70 bg-card/80 shadow-xl shadow-black/20 backdrop-blur-sm">
           <CardHeader className="gap-5 pb-6">
             <div className="flex items-center gap-(--s-2)">
@@ -163,7 +165,7 @@ function App() {
       </main>
 
       <Separator className="w-full" />
-      <footer className="grid w-full grid-cols-[1fr_auto_1fr] items-center px-[max(var(--s-4),env(safe-area-inset-right))] pt-3 pr-[max(0.5rem,env(safe-area-inset-right))] pb-[max(11px,env(safe-area-inset-bottom))] text-xs text-muted-foreground">
+      <footer className="wails-draggable grid w-full grid-cols-[1fr_auto_1fr] items-center px-[max(var(--s-4),env(safe-area-inset-right))] pt-3 pr-[max(0.5rem,env(safe-area-inset-right))] pb-[max(11px,env(safe-area-inset-bottom))] text-xs text-muted-foreground">
         <span className="justify-self-start whitespace-nowrap">Wails {wailsVersion}</span>
         <span className="inline-flex items-center justify-self-center gap-2">
           <Clock3Icon className="size-4 opacity-80" />

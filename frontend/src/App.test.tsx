@@ -4,9 +4,17 @@ import App from "./App";
 
 let timeHandler: ((data: { data: string }) => void) | undefined;
 const wmlReloadMock = mock(() => undefined);
+const windowCloseMock = mock(() => Promise.resolve());
+const windowMinimiseMock = mock(() => Promise.resolve());
+const windowToggleMaximiseMock = mock(() => Promise.resolve());
 
 mock.module("@wailsio/runtime", () => ({
   WML: { Reload: wmlReloadMock },
+  Window: {
+    Close: windowCloseMock,
+    Minimise: windowMinimiseMock,
+    ToggleMaximise: windowToggleMaximiseMock,
+  },
   Events: {
     On: (name: string, handler: (data: { data: string }) => void) => {
       if (name === "time") {
@@ -39,6 +47,9 @@ beforeEach(() => {
   greetMock.mockClear();
   toastAddMock.mockClear();
   wmlReloadMock.mockClear();
+  windowCloseMock.mockClear();
+  windowMinimiseMock.mockClear();
+  windowToggleMaximiseMock.mockClear();
 });
 
 describe("App", () => {
@@ -51,7 +62,22 @@ describe("App", () => {
     expect(screen.getByLabelText("input")).toBeDefined();
     expect(screen.getByRole("button", { name: /greet/i })).toBeDefined();
     expect(screen.getByLabelText("Wails documentation")).toBeDefined();
+    expect(screen.getByLabelText("Minimise window")).toBeDefined();
+    expect(screen.getByLabelText("Maximise window")).toBeDefined();
+    expect(screen.getByLabelText("Close window")).toBeDefined();
     expect(wmlReloadMock).toHaveBeenCalled();
+  });
+
+  test("window controls call the Wails window API", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByLabelText("Minimise window"));
+    fireEvent.click(screen.getByLabelText("Maximise window"));
+    fireEvent.click(screen.getByLabelText("Close window"));
+
+    expect(windowMinimiseMock).toHaveBeenCalledTimes(1);
+    expect(windowToggleMaximiseMock).toHaveBeenCalledTimes(1);
+    expect(windowCloseMock).toHaveBeenCalledTimes(1);
   });
 
   test("Greet calls the Go binding and shows a success toast", async () => {

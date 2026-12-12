@@ -54,16 +54,14 @@ func main() {
 	// 'BackgroundColour' is the background colour of the window.
 	// 'URL' is the URL that will be loaded into the webview.
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
+		Name: "main",
 		Title: "Window 1",
 		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
-		Width:  1000,
-		Height: 618,
-		Mac: application.MacWindow{
-			InvisibleTitleBarHeight: 50,
-			Backdrop:                application.MacBackdropTranslucent,
-			TitleBar:                application.MacTitleBarHiddenInset,
-		},
-		BackgroundColour: application.NewRGB(6, 7, 15),
+		Width:     1000,
+		Height:    618,
+		Frameless: true,
+		// Match shadcn/Luma dark --background: oklch(0.145 0 0) ≈ #262626.
+		BackgroundColour: application.NewRGB(38, 38, 38),
 		URL:              "/",
 	})
 
